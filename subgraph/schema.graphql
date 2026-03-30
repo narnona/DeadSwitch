@@ -1,0 +1,52 @@
+# 条目链上存储状态（Expiring Soon / Claimable 为前端派生，不在此处定义）
+enum EntryStatus {
+  Active
+  Claimed
+  Cancelled
+}
+
+# 操作日志事件类型
+enum EventType {
+  VaultCreated
+  EntryAdded
+  EntryRenewed
+  AmountIncreased
+  AmountDecreased
+  EntryCancelled
+  AssetClaimed
+}
+
+type Vault @entity(immutable: true) {
+  id: Bytes!                     # vault 合约地址
+  owner: Bytes!
+  createdAt: BigInt!
+  createdTxHash: Bytes!
+  entries: [Entry!]! @derivedFrom(field: "vault")
+  activityLogs: [ActivityLog!]! @derivedFrom(field: "vault")
+}
+
+type Entry @entity(immutable: false) {
+  id: Bytes!                     # vaultAddress.concatI32(entryId)
+  vault: Vault!
+  entryId: BigInt!
+  beneficiary: Bytes!
+  token: Bytes!                  # ETH 用 0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE
+  amount: BigInt!
+  deadline: BigInt!
+  note: String
+  status: EntryStatus!
+  lastRenewed: BigInt!
+  createdAt: BigInt!
+  claimedAt: BigInt
+  claimTxHash: Bytes
+}
+
+type ActivityLog @entity(immutable: true) {
+  id: Bytes!                     # txHash.concatI32(logIndex)
+  vault: Vault!
+  eventType: EventType!
+  entryId: BigInt
+  actor: Bytes!
+  timestamp: BigInt!
+  txHash: Bytes!
+}

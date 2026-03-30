@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* ── Tailwind 主题 token（对应原型的 :root CSS 变量）── */
+@theme {
+  /* 背景色 */
+  --color-bg-base:     #1A1916;
+  --color-bg-surface:  #201E1B;
+  --color-bg-elevated: #272421;
+  --color-bg-card:     #2D2A26;
+  --color-bg-inset:    #161412;
+
+  /* 边框 */
+  --color-border:        #333028;
+  --color-border-bright: #3E3A33;
+  --color-border-focus:  #6B6355;
+
+  /* 主色调 */
+  --color-accent:        #C8A96E;
+  --color-accent-bright: #E2C48A;
+
+  /* 语义色 */
+  --color-danger:  #C96B5A;
+  --color-success: #6BAF85;
+  --color-warn:    #C9943A;
+
+  /* 文字 */
+  --color-text-primary:   #EDE8DF;
+  --color-text-secondary: #9A9287;
+  --color-text-muted:     #5C5650;
+
+  /* 字体 */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Outfit', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* 圆角 */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.6); }
+}
+
+/* ── Scroll reveal utilities ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.rv-d1 { transition-delay: 0.08s; }
+.rv-d2 { transition-delay: 0.16s; }
+
+@layer base {
+  /* ── 全局基础样式 ── */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #1A1916;
+    color: #EDE8DF;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font: inherit;
+  }
+}
+
+
+/* ── Grain 噪点纹理（Tailwind 无法表达，保留为原生 CSS）── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9001;
+  opacity: 0.033;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g2)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+.grid-rows-0 { grid-template-rows: 0fr; }
+.grid-rows-1 { grid-template-rows: 1fr; }
+
+/* ── 自定义滚动条样式 ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3E3A33 #1A1916;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1916;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3E3A33;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B6355;
+}
